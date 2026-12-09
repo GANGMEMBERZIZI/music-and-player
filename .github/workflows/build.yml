@@ -1,0 +1,39 @@
+name: Build Player
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'player/**'
+      - '!player/dist/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check Code
+        uses: actions/checkout@v7
+
+      - name: SetUp Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: player/package-lock.json
+
+      - name: Install & Build
+        working-directory: player
+        run: |
+          npm ci
+          npm run build
+
+      - name: Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add player/dist/
+          git diff --staged --quiet || git commit -m "chore: auto build dist"
+          git push

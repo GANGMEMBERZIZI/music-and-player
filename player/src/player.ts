@@ -12,6 +12,7 @@ class zPlayer extends HTMLElement{
     private songsList:MusicList[]=[];
     private currentIndex:number=0;
     private API_BASE=`https://music-api-8ivs.onrender.com`;
+    // private API_BASE = "https://api.zsaw.dpdns.org";
     private isDragging: boolean = false;
     private currentLyrics: Lyrics[] = [];
     static get observedAttributes() {
@@ -49,8 +50,6 @@ class zPlayer extends HTMLElement{
                 console.log("不存在属性");
                 return;
             }
-            // const API_BASE = "https://music-api-8ivs.onrender.com";
-            // const API_BASE = "https://api.zsaw.dpdns.org";
             const result:Result<MusicData,Error>=await safeAsyncRun(async()=>{
                 const response = await fetch(`${this.API_BASE}/api/music/${server}/${type}/${id}`);
                 const data:MusicData=await response.json();
@@ -111,8 +110,6 @@ class zPlayer extends HTMLElement{
             });
         }
         if(!song.src||!song.lrc){
-            // const API_BASE="https://music-api-8ivs.onrender.com";
-            // const API_BASE="https://api.zsaw.dpdns.org";
             const result:Result<MusicLyrics,Error>=await safeAsyncRun(async()=>{
                 const response=await fetch(`${this.API_BASE}/api/lyrics/${server}/${song.id}`);
                 const data:MusicLyrics=await response.json();
